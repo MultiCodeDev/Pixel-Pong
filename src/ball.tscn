@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhvb8rupj81fk"]
 
 [ext_resource type="Script" uid="uid://nujfl3gfc6a6" path="res://src/ball.gd" id="1_ov525"]
-[ext_resource type="Texture2D" uid="uid://cpvly33amb3rr" path="res://assets/pong_ball.png" id="2_0qyt1"]
+[ext_resource type="Texture2D" uid="uid://dc3gq66oy6nvm" path="res://assets/pong-ball.png" id="2_ov525"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hmywi"]
 friction = 0.0
@@ -24,7 +24,12 @@ script = ExtResource("1_ov525")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=601154118]
 texture_filter = 1
-texture = ExtResource("2_0qyt1")
+texture = ExtResource("2_ov525")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624841361]
 shape = SubResource("CapsuleShape2D_wsirb")
+
+[node name="Start_Timer" type="Timer" parent="." unique_id=1687717135]
+one_shot = true
+
+[connection signal="timeout" from="Start_Timer" to="." method="_on_start_timer_timeout"]

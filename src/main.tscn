@@ -6,8 +6,6 @@
 
 [node name="Main" type="Node2D" unique_id=1271280970]
 
-[node name="Main Menu" parent="." unique_id=1960640494 instance=ExtResource("1_ig7tw")]
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=420396789]
 offset_right = 640.0
 offset_bottom = 361.0
@@ -29,3 +27,5 @@ patch_margin_bottom = 2
 texture_filter = 1
 position = Vector2(336, 40)
 texture = ExtResource("3_1bvp3")
+
+[node name="Main Menu" parent="." unique_id=1960640494 instance=ExtResource("1_ig7tw")]

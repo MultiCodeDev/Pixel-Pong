@@ -24,6 +24,10 @@ func new_game() -> void:
 	$Left_Wall.position = Vector2.ZERO
 	$Player1_Score.text = "0"
 	$Player2_Score.text = "0"
+	$Pause_Menu/Settings/Max_Speed/Max_Slider.value = Global.maximum_speed
+	$Pause_Menu/Settings/Min_Speed/Min_Slider.value = Global.minimum_speed
+	
+
 	#print("new game")
 	
 # Called when the node enters the scene tree for the first time.
@@ -40,7 +44,7 @@ func _process(_delta: float) -> void:
 	# To Debug restart screen
 	#if Input.is_action_pressed("end_game"):
 		#end_game()
-	#print(ball.linear_velocity)
+	print(ball.linear_velocity)
 
 
 func _on_pause_button_pressed() -> void:
@@ -60,10 +64,21 @@ func _on_continue_button_pressed() -> void:
 
 func _on_ball_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	#print(body.name)
+	#if body.name == "Player1":
+		#ball.linear_velocity += Vector2(10,0)
+	#elif body.name == "Player2":
+		#ball.linear_velocity += Vector2(-10,0)
+		#ball.linear_velocity += Vector2(-10, 0)
+
+		
+	
 	if body.name == "Left_Wall" || body.name == "Right_Wall":
+		$Point_Sound.play()
 		#get_tree().reload_current_scene()
 		print("Should Reset")
 		reset(body)
+	else:
+		$Pong_Sound.play()
 		
 func end_game() -> void:
 	get_tree().paused = true
@@ -94,3 +109,24 @@ func _on_replay_button_pressed() -> void:
 	create_ball()
 	new_game()
 	get_tree().paused = false
+
+
+func _on_settings_button_pressed() -> void:
+	$Pause_Menu/Screen.hide()
+	$Pause_Menu/Settings.show()
+	
+
+
+func _on_return_button_pressed() -> void:
+	$Pause_Menu/Settings.hide()
+	$Pause_Menu/Screen.show()
+
+
+func _on_min_slider_drag_ended(value_changed: bool) -> void:
+		if value_changed:
+			Global.minimum_speed = $Pause_Menu/Settings/Min_Speed/Min_Slider.value
+
+
+func _on_max_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		Global.maximum_speed = $Pause_Menu/Settings/Max_Speed/Max_Slider.value

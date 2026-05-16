@@ -3,9 +3,94 @@
 [ext_resource type="Texture2D" uid="uid://b3bw1ogpsueix" path="res://assets/menu-pong.png" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://cq24ufev40a4s" path="res://src/main_menu.gd" id="1_fu7sn"]
 [ext_resource type="PackedScene" uid="uid://dsw43uwkxmfgi" path="res://src/main_menu_button.tscn" id="2_7vrkn"]
+[ext_resource type="Theme" uid="uid://clinbc5p1ib2i" path="res://src/button_theme.tres" id="3_d3tmf"]
 
 [node name="Main Menu" type="Node2D" unique_id=1960640494]
 script = ExtResource("1_fu7sn")
+
+[node name="Settings" type="Node2D" parent="." unique_id=95696396]
+visible = false
+position = Vector2(11, 18)
+
+[node name="Sprite2D" type="Sprite2D" parent="Settings" unique_id=2116899486]
+texture_filter = 1
+position = Vector2(310, 203.50003)
+scale = Vector2(10.125003, 8.843751)
+texture = ExtResource("1_06t4h")
+
+[node name="Sound" type="VBoxContainer" parent="Settings" unique_id=2122176083]
+offset_left = 226.0
+offset_top = 96.0
+offset_right = 404.0
+offset_bottom = 147.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Settings/Sound" unique_id=1866062987]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Sound FX"
+horizontal_alignment = 1
+
+[node name="Sound_Slider" type="HSlider" parent="Settings/Sound" unique_id=1814612985]
+layout_mode = 2
+value = 50.0
+
+[node name="Min_Speed" type="VBoxContainer" parent="Settings" unique_id=1255966476]
+offset_left = 226.0
+offset_top = 147.0
+offset_right = 404.0
+offset_bottom = 198.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Settings/Min_Speed" unique_id=142539612]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Minimum Speed"
+horizontal_alignment = 1
+
+[node name="Min_Slider" type="HSlider" parent="Settings/Min_Speed" unique_id=76059012]
+layout_mode = 2
+min_value = 200.0
+max_value = 350.0
+value = 200.0
+
+[node name="Max_Speed" type="VBoxContainer" parent="Settings" unique_id=1812142836]
+offset_left = 226.0
+offset_top = 198.0
+offset_right = 404.0
+offset_bottom = 249.0
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Settings/Max_Speed" unique_id=673094664]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Maximum Speed"
+horizontal_alignment = 1
+
+[node name="Max_Slider" type="HSlider" parent="Settings/Max_Speed" unique_id=1741648171]
+layout_mode = 2
+min_value = 450.0
+max_value = 600.0
+value = 450.0
+
+[node name="Button" type="Button" parent="Settings" unique_id=354226730]
+offset_left = 240.0
+offset_top = 256.0
+offset_right = 386.0
+offset_bottom = 306.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_d3tmf")
+theme_override_font_sizes/font_size = 30
+text = "Return"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=618781902]
 
@@ -35,4 +120,8 @@ offset_right = 376.0
 offset_bottom = 287.0
 text = "Exit"
 
+[connection signal="drag_ended" from="Settings/Min_Speed/Min_Slider" to="." method="_on_min_slider_drag_ended"]
+[connection signal="drag_ended" from="Settings/Max_Speed/Max_Slider" to="." method="_on_max_slider_drag_ended"]
+[connection signal="pressed" from="Settings/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Start_Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Settings_Button" to="." method="_on_settings_button_pressed"]
