@@ -36,7 +36,9 @@ horizontal_alignment = 1
 
 [node name="Sound_Slider" type="HSlider" parent="Settings/Sound" unique_id=1814612985]
 layout_mode = 2
-value = 50.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="Min_Speed" type="VBoxContainer" parent="Settings" unique_id=1255966476]
 offset_left = 226.0
@@ -51,7 +53,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "Minimum Speed"
+text = "Min. Ball Speed"
 horizontal_alignment = 1
 
 [node name="Min_Slider" type="HSlider" parent="Settings/Min_Speed" unique_id=76059012]
@@ -73,7 +75,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "Maximum Speed"
+text = "Max. Ball Speed"
 horizontal_alignment = 1
 
 [node name="Max_Slider" type="HSlider" parent="Settings/Max_Speed" unique_id=1741648171]
@@ -120,8 +122,69 @@ offset_right = 376.0
 offset_bottom = 287.0
 text = "Exit"
 
+[node name="Score_Menu" type="Node2D" parent="." unique_id=1663146181]
+visible = false
+
+[node name="Overlay" type="Sprite2D" parent="Score_Menu" unique_id=1480710259]
+texture_filter = 1
+position = Vector2(320, 215)
+scale = Vector2(10.999999, 8.468749)
+texture = ExtResource("1_06t4h")
+
+[node name="Label" type="Label" parent="Score_Menu" unique_id=422224418]
+offset_left = 244.0
+offset_top = 132.0
+offset_right = 395.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.17, 0.17, 0.17, 1)
+theme_override_colors/font_outline_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Score to Win:"
+
+[node name="SpinBox" type="SpinBox" parent="Score_Menu" unique_id=1635366261]
+texture_filter = 1
+offset_left = 286.0
+offset_top = 172.0
+offset_right = 372.5
+offset_bottom = 203.0
+theme_override_colors/up_icon_modulate = Color(0.14760001, 0.18, 0.1503, 1)
+theme_override_colors/up_disabled_icon_modulate = Color(0.14901961, 0.18039216, 0.14901961, 1)
+theme_override_colors/down_icon_modulate = Color(0.14901961, 0.18039216, 0.14901961, 1)
+theme_override_colors/down_disabled_icon_modulate = Color(0.14901961, 0.18039216, 0.14901961, 1)
+min_value = 5.0
+max_value = 50.0
+step = 5.0
+value = 5.0
+alignment = 1
+
+[node name="Play_Button" type="Button" parent="Score_Menu" unique_id=925785568]
+texture_filter = 1
+offset_left = 268.0
+offset_top = 216.0
+offset_right = 372.0
+offset_bottom = 255.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_d3tmf")
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="Back_Button" type="Button" parent="Score_Menu" unique_id=713662119]
+texture_filter = 1
+offset_left = 268.0
+offset_top = 267.0
+offset_right = 372.0
+offset_bottom = 306.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_d3tmf")
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[connection signal="value_changed" from="Settings/Sound/Sound_Slider" to="." method="_on_sound_slider_value_changed"]
 [connection signal="drag_ended" from="Settings/Min_Speed/Min_Slider" to="." method="_on_min_slider_drag_ended"]
 [connection signal="drag_ended" from="Settings/Max_Speed/Max_Slider" to="." method="_on_max_slider_drag_ended"]
 [connection signal="pressed" from="Settings/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Start_Button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Settings_Button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Score_Menu/Play_Button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Score_Menu/Back_Button" to="." method="_on_back_button_pressed"]

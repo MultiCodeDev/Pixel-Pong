@@ -26,7 +26,11 @@ func new_game() -> void:
 	$Player2_Score.text = "0"
 	$Pause_Menu/Settings/Max_Speed/Max_Slider.value = Global.maximum_speed
 	$Pause_Menu/Settings/Min_Speed/Min_Slider.value = Global.minimum_speed
-	
+	$Pause_Menu/Settings/Sound/Sound_Slider.value = Global.volume_level
+	AudioServer.set_bus_volume_db(
+		AudioServer.get_bus_index("SFX"),
+		linear_to_db(Global.volume_level)
+	)
 
 	#print("new game")
 	
@@ -41,10 +45,11 @@ func _process(_delta: float) -> void:
 	#pass
 	if Input.is_action_pressed("pause"):
 		_on_pause_button_pressed()
+	
 	# To Debug restart screen
 	#if Input.is_action_pressed("end_game"):
 		#end_game()
-	print(ball.linear_velocity)
+	#print(ball.linear_velocity)
 
 
 func _on_pause_button_pressed() -> void:
@@ -63,14 +68,6 @@ func _on_continue_button_pressed() -> void:
 
 
 func _on_ball_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
-	#print(body.name)
-	#if body.name == "Player1":
-		#ball.linear_velocity += Vector2(10,0)
-	#elif body.name == "Player2":
-		#ball.linear_velocity += Vector2(-10,0)
-		#ball.linear_velocity += Vector2(-10, 0)
-
-		
 	
 	if body.name == "Left_Wall" || body.name == "Right_Wall":
 		$Point_Sound.play()
@@ -82,16 +79,21 @@ func _on_ball_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: 
 		
 func end_game() -> void:
 	get_tree().paused = true
+	if $Player1_Score.text == Global.score_limit:
+		$Game_Over/Screen/Label.text = "Player 1 has won!!!"
+	else:
+		$Game_Over/Screen/Label.text = "Player 2 has won!!!"
+		
 	$Game_Over/Screen.show()
 
 func reset(body: Node) -> void:
 	if body.name == "Left_Wall":
 		$Player2_Score.text = str($Player2_Score.text.to_int() + 1)
-		if $Player2_Score.text == "5":
+		if $Player2_Score.text == Global.score_limit:
 			end_game()
 	else:
 		$Player1_Score.text = str($Player1_Score.text.to_int() + 1)
-		if $Player1_Score.text == "5":
+		if $Player1_Score.text == Global.score_limit:
 			end_game()
 			
 	create_ball()
@@ -123,10 +125,18 @@ func _on_return_button_pressed() -> void:
 
 
 func _on_min_slider_drag_ended(value_changed: bool) -> void:
-		if value_changed:
-			Global.minimum_speed = $Pause_Menu/Settings/Min_Speed/Min_Slider.value
+	if value_changed:
+		Global.minimum_speed = $Pause_Menu/Settings/Min_Speed/Min_Slider.value
 
 
 func _on_max_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		Global.maximum_speed = $Pause_Menu/Settings/Max_Speed/Max_Slider.value
+
+
+func _on_sound_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(
+		AudioServer.get_bus_index("SFX"),
+		linear_to_db(value)
+	)
+	Global.volume_level = value

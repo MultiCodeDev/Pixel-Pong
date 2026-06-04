@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cojglwcbdjo0x"]
 
 [ext_resource type="Texture2D" uid="uid://b3bw1ogpsueix" path="res://assets/menu-pong.png" id="1_pngfl"]
+[ext_resource type="Script" uid="uid://b7umvx41bihfp" path="res://src/sound_slider.gd" id="2_hmsjl"]
 [ext_resource type="Theme" uid="uid://clinbc5p1ib2i" path="res://src/button_theme.tres" id="2_muwri"]
 
 [node name="Settings" type="Node2D" unique_id=95696396]
@@ -27,9 +28,10 @@ theme_override_font_sizes/font_size = 22
 text = "Sound FX"
 horizontal_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="Sound" unique_id=1814612985]
+[node name="Sound_Slider" type="HSlider" parent="Sound" unique_id=1814612985]
 layout_mode = 2
 value = 50.0
+script = ExtResource("2_hmsjl")
 
 [node name="Min_Speed" type="VBoxContainer" parent="." unique_id=1255966476]
 offset_left = 226.0

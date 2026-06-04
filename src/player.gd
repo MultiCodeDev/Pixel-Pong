@@ -10,9 +10,9 @@ var initial_x : float
 func _physics_process(delta: float) -> void:
 	
 	var direction : int = 0
-	if Input.is_action_pressed("move_down"):
+	if self.name == "Player1" && Input.is_action_pressed("move_down"):
 		direction = 1
-	elif Input.is_action_pressed("move_up"):
+	elif self.name == "Player1" && Input.is_action_pressed("move_up"):
 		direction = -1
 	else:
 		direction = 0

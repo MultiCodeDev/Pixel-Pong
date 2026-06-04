@@ -100,10 +100,12 @@ theme_override_font_sizes/font_size = 22
 text = "Sound FX"
 horizontal_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="Pause_Menu/Settings/Sound" unique_id=1814612985]
+[node name="Sound_Slider" type="HSlider" parent="Pause_Menu/Settings/Sound" unique_id=1814612985]
 process_mode = 3
 layout_mode = 2
-value = 50.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="Min_Speed" type="VBoxContainer" parent="Pause_Menu/Settings" unique_id=1255966476]
 offset_left = 226.0
@@ -118,7 +120,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "Minimum Speed"
+text = "Min. Ball Speed"
 horizontal_alignment = 1
 
 [node name="Min_Slider" type="HSlider" parent="Pause_Menu/Settings/Min_Speed" unique_id=76059012]
@@ -141,7 +143,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.9121225, 0.6929941, 0.9291162, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "Maximum Speed"
+text = "Max. Ball Speed"
 horizontal_alignment = 1
 
 [node name="Max_Slider" type="HSlider" parent="Pause_Menu/Settings/Max_Speed" unique_id=1741648171]
@@ -262,17 +264,18 @@ text = "Exit"
 [node name="Point_Sound" type="AudioStreamPlayer" parent="." unique_id=1767136117]
 process_mode = 3
 stream = ExtResource("9_en7iu")
-volume_db = -0.912
+bus = &"SFX"
 
 [node name="Pong_Sound" type="AudioStreamPlayer" parent="." unique_id=796665405]
 process_mode = 3
 stream = ExtResource("9_uicrl")
-volume_db = -2.737
+bus = &"SFX"
 
 [connection signal="body_shape_entered" from="Ball" to="." method="_on_ball_body_shape_entered"]
 [connection signal="pressed" from="Pause_Button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="Pause_Menu/Screen/Continue_Button" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Pause_Menu/Screen/Settings_Button" to="." method="_on_settings_button_pressed"]
+[connection signal="value_changed" from="Pause_Menu/Settings/Sound/Sound_Slider" to="." method="_on_sound_slider_value_changed"]
 [connection signal="drag_ended" from="Pause_Menu/Settings/Min_Speed/Min_Slider" to="." method="_on_min_slider_drag_ended"]
 [connection signal="drag_ended" from="Pause_Menu/Settings/Max_Speed/Max_Slider" to="." method="_on_max_slider_drag_ended"]
 [connection signal="pressed" from="Pause_Menu/Settings/Return_Button" to="." method="_on_return_button_pressed"]
