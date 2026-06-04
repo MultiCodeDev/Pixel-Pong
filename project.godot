@@ -15,6 +15,10 @@ run/main_scene="uid://c2d8s34175hn8"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 run/max_fps=144
 
+[audio]
+
+buses/default_bus_layout="res://src/default_bus_layout.tres"
+
 [autoload]
 
 Global="*uid://c4gndk4ch748r"
